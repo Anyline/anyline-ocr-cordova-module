@@ -20,7 +20,6 @@
 #   - Android Build Tools 35.0.0 (required for Cordova Android 14+)
 #   - Xcode and iOS development tools (macOS only)
 #   - xcrun devicectl (recommended for iOS device deployment)
-#   - CocoaPods (optional - Cordova-iOS 8+ uses SPM)
 #   - ANYLINE_MOBILE_SDK_LICENSE_KEY environment variable
 #   - Cordova platforms and iOS configuration
 #
@@ -56,7 +55,6 @@ This script checks for:
   - Android Build Tools 35.0.0 (required for Cordova Android 14+)
   - Xcode and iOS development tools (macOS only)
   - xcrun devicectl (recommended for iOS device deployment)
-  - CocoaPods (optional - Cordova-iOS 8+ uses SPM)
   - ANYLINE_MOBILE_SDK_LICENSE_KEY environment variable
   - Cordova platforms and iOS configuration
 
@@ -398,16 +396,6 @@ if [[ "$OSTYPE" == "$PLATFORM_MACOS"* ]]; then
         print_fix "Or download from https://developer.apple.com/xcode/"
     fi
 
-    # Check CocoaPods (optional - Cordova-iOS 8+ uses SPM)
-    if command -v pod &> /dev/null; then
-        POD_VERSION=$(pod --version 2>&1)
-        print_success "CocoaPods is installed: $POD_VERSION"
-        print_info "Note: Cordova-iOS 8+ uses Swift Package Manager (SPM) instead of CocoaPods"
-    else
-        print_info "CocoaPods is not installed (optional - Cordova-iOS 8+ uses SPM)"
-        print_info "Only install if using Cordova-iOS < 8.0: sudo gem install cocoapods"
-    fi
-
     # Check xcrun devicectl (recommended for iOS device deployment)
     if command -v xcrun &> /dev/null; then
         if xcrun devicectl --version &> /dev/null 2>&1 || xcrun devicectl --help &> /dev/null 2>&1; then
@@ -481,7 +469,7 @@ if [[ "$CI_MODE" == "false" ]]; then
                         if [[ "$IOS_MAJOR" -ge 8 ]]; then
                             print_info "Using Swift Package Manager (SPM) for dependencies"
                         else
-                            print_info "Using CocoaPods for dependencies (consider upgrading to Cordova-iOS 8+)"
+                            print_warning "Cordova-iOS below 8 is not supported: the Anyline SDK loads via SPM, which needs Cordova-iOS 8+"
                         fi
                     fi
                 fi
@@ -568,9 +556,8 @@ if [[ "$HAS_ERRORS" == "true" ]]; then
         echo "  4. Install Android SDK via Android Studio"
         if [[ "$OSTYPE" == "$PLATFORM_MACOS"* ]]; then
             echo "  5. Install Xcode from Mac App Store"
-            echo "  6. Install CocoaPods: sudo gem install cocoapods"
         fi
-        echo "  7. Run this script again: ./scripts/check-environment.sh"
+        echo "  6. Run this script again: ./scripts/check-environment.sh"
     fi
 
     exit 1

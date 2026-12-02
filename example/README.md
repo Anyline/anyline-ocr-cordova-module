@@ -100,6 +100,17 @@ A pre-configured `build.json` file is included for iOS code signing with automat
 
 If you need to customize code signing, edit `build.json` and replace the team ID with your own.
 
+`npm run build-ios` archives the app and exports a distribution `.ipa` to `platforms/ios/build/Release-iphoneos/`. It does not upload anything. Xcode needs access to your Apple Developer team to sign the export: either sign in under Xcode > Settings > Accounts, or pass an App Store Connect API key:
+
+```bash
+npm run build-ios -- \
+  --authenticationKeyPath=/path/to/AuthKey_XXXXXXXXXX.p8 \
+  --authenticationKeyID=XXXXXXXXXX \
+  --authenticationKeyIssuerID=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
+```
+
+Do not add `codeSignIdentity` to the release block while `automaticProvisioning` is `true`. Xcode rejects the mix with "conflicting provisioning settings". For manual signing, set both `codeSignIdentity` and `provisioningProfile` and remove `automaticProvisioning`.
+
 ## License 
 
 To claim a free developer / trial license, go to: [Anyline SDK Register Form](https://anyline.com/free-demos/)
