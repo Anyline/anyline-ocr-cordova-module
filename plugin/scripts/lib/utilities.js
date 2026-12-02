@@ -26,7 +26,9 @@ Utilities.getAppName = function () {
 
 Utilities.getPreferenceValue = function (name) {
     var config = Utilities.parseConfigXml()
-    var retainAssetsPattern = config.widget.preference.find(preference => preference._attributes.name === name);
+    // xml-js (compact) gives undefined for no <preference>, an object for one, an array for more.
+    var preferences = [config.widget.preference || []].flat();
+    var retainAssetsPattern = preferences.find(preference => preference._attributes.name === name);
     if (retainAssetsPattern) {
         return retainAssetsPattern._attributes.value
     }

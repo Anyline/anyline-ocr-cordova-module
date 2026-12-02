@@ -6,7 +6,7 @@ import PackageDescription
 let package = Package(
     name: "io-anyline-cordova",
     platforms: [
-        .iOS(.v13)
+        .iOS(.v15)
     ],
     products: [
         .library(
@@ -22,7 +22,7 @@ let package = Package(
         // Anyline SDK dependency
         .package(
             url: "https://github.com/Anyline/anyline-ocr-spm-module.git",
-            from: "56.7.0"
+            from: "57.0.0"
         )
     ],
     targets: [
