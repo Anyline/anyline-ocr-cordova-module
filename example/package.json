@@ -1,6 +1,6 @@
 {
   "name": "anyline-cordova-example",
-  "version": "57.0.1",
+  "version": "57.1.0",
   "description": "Cordova plugin for implementing Anyline",
   "main": "index.js",
   "scripts": {
@@ -10,7 +10,7 @@
     "reinstall-ios": "cordova platform remove ios; (cordova plugin remove io-anyline-cordova || true); cordova platform add ios@8.2.0; npm run addPlugins",
     "reinstall-win": "cordova platform remove windows && cordova plugin remove io-anyline-cordova && cordova platform add windows@latest && cordova plugin add ../plugin",
     "overwrite": "rm -R ../src/android/io && rm -R ../src/android/res && cp -R platforms/android/src/io ../src/android/ && cp -R platforms/android/res ../src/android",
-    "overwrite-ios": "rm -R ../plugin/src/ios; cp -R platforms/ios/Anyline\\ Cordova\\ Example/Plugins/io-anyline-cordova ../plugin/src/ios",
+    "overwrite-ios": "if [ ! -f platforms/ios/packages/io-anyline-cordova/src/ios/AnylineInfinityPlugin.m ]; then echo \"overwrite-ios: platforms/ios/packages/io-anyline-cordova/src/ios not found (cordova-ios 8 layout); run npm run reinstall-ios first. Nothing was changed.\" >&2; exit 1; fi; rsync -a --delete platforms/ios/packages/io-anyline-cordova/src/ios/ ../plugin/src/ios/",
     "cleanup": "cordova platform remove android && cordova platform remove ios && cordova platform remove windows && cordova plugin remove io-anyline-cordova",
     "build-ios": "cordova build ios --release --device --buildConfig=build.json",
     "run-ios": "./scripts/ios-deploy.sh"
