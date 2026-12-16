@@ -22,7 +22,7 @@ let package = Package(
         // Anyline SDK dependency
         .package(
             url: "https://github.com/Anyline/anyline-ocr-spm-module.git",
-            from: "57.0.0"
+            from: "57.1.0"
         )
     ],
     targets: [
